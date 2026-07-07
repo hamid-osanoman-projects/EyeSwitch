@@ -1,0 +1,10 @@
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+pyautogui>=0.9.54
+numpy>=1.24.0
+pynput>=1.7.6
+pygetwindow>=0.0.9
+pystray>=0.19.4
+Pillow>=10.0.0
+pywin32>=306         # Windows only
+psutil>=5.9.0

@@ -1,0 +1,19 @@
+# Python environment
+venv/
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# MediaPipe ML Models
+*.task
+
+# PyInstaller build files
+build/
+dist/
+*.spec
+
+# User specific configuration
+config.json
