@@ -1,0 +1,18 @@
+{
+  "blink_threshold": 0.21,
+  "double_blink_window": 0.6,
+  "gaze_hold_duration": 1.5,
+  "cooldown_seconds": 2.0,
+  "gaze_left_threshold": 0.35,
+  "gaze_right_threshold": 0.65,
+  "panic_app": "explorer.exe",
+  "panic_app_mac": "Finder",
+  "show_debug_overlay": true,
+  "camera_index": 0,
+  "sensitivity": "medium",
+  "profiles": {
+    "work_mode": ["excel.exe", "word.exe", "outlook.exe"],
+    "stealth_mode": ["vlc.exe", "netflix", "youtube"],
+    "dev_mode": ["code.exe", "chrome.exe", "terminal"]
+  }
+}

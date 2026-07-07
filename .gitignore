@@ -1,19 +1,16 @@
-# Python environment
+# Python
 venv/
 __pycache__/
 *.pyc
 
-# IDEs
-.vscode/
-.idea/
-
-# MediaPipe ML Models
-*.task
-
-# PyInstaller build files
+# PyInstaller Build Folders
 build/
 dist/
 *.spec
 
-# User specific configuration
-config.json
+# MediaPipe Machine Learning Model (too large for GitHub, downloads automatically)
+face_landmarker.task
+
+# OS generated files
+.DS_Store
+Thumbs.db
