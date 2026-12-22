@@ -8,6 +8,7 @@ import os
 # Suppress MediaPipe C++ telemetry and logging warnings
 os.environ['GLOG_minloglevel'] = '2'
 
+from core.calibration import run_calibration
 from core.camera import Camera
 from core.face_mesh import FaceMeshDetector
 from core.eye_metrics import calculate_ear, calculate_iris_position, get_gaze_zone, LEFT_EYE, RIGHT_EYE, LEFT_IRIS, RIGHT_IRIS
@@ -30,11 +31,7 @@ def main():
     parser.add_argument("--profile", type=str, help="Load a specific app profile")
     args = parser.parse_args()
 
-    # Placeholders for future steps (Calibration and Tray Mode)
-    if args.calibrate:
-        print("Calibration wizard will be implemented in Step 8.")
-        sys.exit(0)
-        
+    # Placeholder for tray mode
     if args.tray:
         print("Tray mode will be implemented in Step 9.")
         sys.exit(0)
@@ -52,6 +49,12 @@ def main():
     if not camera.start():
         print("Exiting: Camera could not be started.")
         sys.exit(1)
+
+    if args.calibrate:
+        ok = run_calibration(camera, face_mesh, "config.json")
+        camera.release()
+        face_mesh.close()
+        sys.exit(0 if ok else 1)
 
     print("EyeSwitch started. Press 'q' in the window to quit.")
     
