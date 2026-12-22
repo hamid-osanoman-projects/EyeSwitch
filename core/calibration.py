@@ -1,6 +1,7 @@
 """First-run calibration: learn this user's blink and gaze thresholds."""
 import json
 import statistics
+import sys
 import time
 
 import cv2
@@ -34,7 +35,9 @@ def compute_thresholds(samples):
 
     open_ear, closed_ear = median("center", 0), median("closed", 0)
     if open_ear - closed_ear < MIN_EAR_GAP:
-        raise ValueError("Open and closed eyes look too similar. Try better lighting.")
+        raise ValueError(
+            f"Open and closed eyes look too similar (open {open_ear:.3f}, "
+            f"closed {closed_ear:.3f}). Keep eyes closed until the beep.")
 
     center, left, right = (median(s, 1) for s in ("center", "left", "right"))
     if center - left < MIN_GAZE_GAP or right - center < MIN_GAZE_GAP:
@@ -55,6 +58,15 @@ def measure(landmarks):
         ears.append(calculate_ear(eye_pts))
         xs.append(calculate_iris_position([landmarks[i] for i in iris], eye_pts)[0])
     return sum(ears) / 2, sum(xs) / 2
+
+
+def _beep():
+    """Play a sound even when console output is redirected to a file."""
+    if sys.platform == "win32":
+        import winsound
+        winsound.Beep(1000, 500)
+    else:
+        print("\a", end="", flush=True)
 
 
 def _show(camera, text):
@@ -92,7 +104,7 @@ def run_calibration(camera, face_mesh, config_path, settle=1.0, record=2.0):
                 landmarks = face_mesh.process(frame)
                 if landmarks:
                     samples[step].append(measure(landmarks))
-            print("\a", end="", flush=True)
+            _beep()
 
         thresholds = compute_thresholds(samples)
     except ValueError as error:
