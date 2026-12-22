@@ -64,7 +64,7 @@ def _beep():
     """Play a sound even when console output is redirected to a file."""
     if sys.platform == "win32":
         import winsound
-        winsound.Beep(1000, 500)
+        winsound.PlaySound("SystemExclamation", winsound.SND_ALIAS)
     else:
         print("\a", end="", flush=True)
 
