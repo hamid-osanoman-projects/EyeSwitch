@@ -3,6 +3,8 @@ import platform
 import time
 import os
 
+from actions.window_cycler import Win32Backend, WindowCycler
+
 class AppSwitcher:
     """
     Platform-aware window switching class.
@@ -14,6 +16,12 @@ class AppSwitcher:
         
         # PyAutoGUI settings
         pyautogui.PAUSE = 0.1
+        self.cycler = WindowCycler(Win32Backend()) if self.os_type == 'Windows' else None
+
+    def _cycle(self, direction):
+        title = self.cycler.step(direction)
+        if title:
+            print(f"Switched to: {title}")
         
     def switch_last_used(self):
         """
@@ -36,8 +44,7 @@ class AppSwitcher:
             pyautogui.press('tab')
             pyautogui.keyUp('command')
         elif self.os_type == 'Windows':
-            # Alt+Esc pushes current window to bottom, bringing next up
-            pyautogui.hotkey('alt', 'esc')
+            self._cycle(1)
         else:
             pyautogui.hotkey('alt', 'tab')
 
@@ -53,7 +60,7 @@ class AppSwitcher:
             pyautogui.keyUp('shift')
             pyautogui.keyUp('command')
         elif self.os_type == 'Windows':
-            pyautogui.hotkey('alt', 'shift', 'esc')
+            self._cycle(-1)
         else:
             pyautogui.hotkey('alt', 'shift', 'tab')
 
