@@ -14,3 +14,6 @@ face_landmarker.task
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Local logs (they can contain window titles)
+*-log.txt
